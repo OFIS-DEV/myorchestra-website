@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { siteMetadata } from "../../data/siteMetadata";
+import { getLegalGroups } from "../../data/legalDocuments";
 
 export default function Footer() {
   const quickLinks = [
@@ -9,11 +10,7 @@ export default function Footer() {
     { label: "Contact", path: "/contact" },
   ];
 
-  const legalLinks = [
-    { label: "Algemene Voorwaarden", href: "#" },
-    { label: "Privacyverklaring", href: "#" },
-    { label: "Cookieverklaring", href: "#" },
-  ];
+  const legalGroups = getLegalGroups("nl");
 
   return (
     <footer className="bg-slate-50 border-t border-slate-200">
@@ -56,18 +53,31 @@ export default function Footer() {
             <h4 className="text-sm font-semibold tracking-wide uppercase text-indigo-600 mb-6">
               Juridisch
             </h4>
-            <ul className="space-y-3">
-              {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-slate-500 hover:text-slate-900 transition-colors duration-200"
-                  >
-                    {link.label}
-                  </a>
-                </li>
+            <div className="divide-y divide-slate-200">
+              {legalGroups.map((group, i) => (
+                <div key={group.title ?? i} className="py-4 first:pt-0 last:pb-0">
+                  {group.title && (
+                    <p className="text-xs font-semibold text-slate-900 mb-3">
+                      {group.title}
+                    </p>
+                  )}
+                  <ul className="space-y-2.5">
+                    {group.links.map((link) => (
+                      <li key={link.src}>
+                        <a
+                          href={link.src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-slate-500 hover:text-slate-900 transition-colors duration-200"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
           {/* Contact */}
