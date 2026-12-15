@@ -120,17 +120,21 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} {siteMetadata.fullName}. Alle
               rechten voorbehouden. KVK {siteMetadata.kvk} Den Haag.
             </p>
-            <p className="text-xs text-slate-400">
-              {siteMetadata.companyName} is onderdeel van{" "}
+            <div className="flex items-center gap-6 text-xs text-slate-400">
+              <span>{siteMetadata.companyName} is onderdeel van</span>
               <a
                 href={siteMetadata.parentSite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-indigo-600 hover:text-indigo-500 transition-colors"
+                className="shrink-0 transition-opacity duration-200 hover:opacity-70"
               >
-                {siteMetadata.parentCompany}
+                <img
+                  src="/images/orchestra-logo-midnight.svg"
+                  alt="Orchestra private office, charity office"
+                  className="h-10 w-auto"
+                />
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </div>
